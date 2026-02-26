@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levi Topup Store | Premium Bloodstrike Currency</title>
+    <meta name="description" content="Premium Bloodstrike top-up service. Instant delivery, competitive prices, 24/7 support. Your happiness is our priority.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neonCyan: '#00FFFF',
+                        neonPurple: '#8A2BE2',
+                        voidBlack: '#0B0B0B',
+                        cardBg: '#111111',
+                        neonMist: 'rgba(0, 255, 255, 0.1)',
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(138, 43, 226, 0.3)',
+                        'neon-hover': '0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(138, 43, 226, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0B0B0B;
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00FFFF, #8A2BE2);
+            border-radius: 4px;
+        }
+        
+        /* Neon Text Effects */
+        .neon-text-cyan {
+            text-shadow: 
+                0 0 10px rgba(0, 255, 255, 0.8),
+                0 0 20px rgba(0, 255, 255, 0.4),
+                0 0 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .neon-text-purple {
+            text-shadow: 
+                0 0 10px rgba(138, 43, 226, 0.8),
+                0 0 20px rgba(138, 43, 226, 0.4),
+                0 0 40px rgba(138, 43, 226, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00FFFF 0%, #8A2BE2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(0, 255, 255, 0.6);
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 40px rgba(0, 255, 255, 0.2),
+                0 0 60px rgba(138, 43, 226, 0.15);
+        }
+        
+        /* Featured Card Special Styling */
+        .featured-card {
+            border: 2px solid transparent;
+            background: linear-gradient(#111111, #111111) padding-box,
+                        linear-gradient(135deg, #00FFFF, #8A2BE2) border-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        /* Button Styles */
+        .neon-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(138, 43, 226, 0.1));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .neon-btn:hover::before {
+            left: 100%;
+        }
+        
+        .neon-btn:hover {
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.6),
+                0 0 60px rgba(138, 43, 226, 0.4);
+            transform: scale(1.05);
+            border-color: #00FFFF;
+        }
+        
+        /* Particle Canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #00FFFF, #8A2BE2);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: #00FFFF;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Hero Background */
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                linear-gradient(to bottom, transparent 0%, #0B0B0B 100%),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920&q=80') center/cover;
+            filter: grayscale(30%) contrast(1.2);
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse-neon {
+            0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+            50% { opacity: 0.8; box-shadow: 0 0 40px rgba(0, 255, 255, 0.8); }
+        }
+        
+        .pulse-btn {
+            animation: pulse-neon 2s infinite;
+        }
+        
+        /* Grid Pattern Background */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(17, 17, 17, 0.95);
+            border: 1px solid #00FFFF;
+            padding: 16px 32px;
+            border-radius: 8px;
+            color: #00FFFF;
+            font-family: 'Orbitron', sans-serif;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Hexagon Button */
+        .hex-btn {
+            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Responsive Typography */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-6">
+            <div class="glass rounded-2xl px-6 py-3 flex justify-between items-center">
+                <div class="font-orbitron text-2xl font-black tracking-wider">
+                    <span class="gradient-text">LEVI</span>
+                    <span class="text-white ml-1">STORE</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 font-medium tracking-wide">HOME</a>
+                    <a href="#packages" class="nav-link text-gray-300 font-medium tracking-wide">PACKAGES</a>
+                    <a href="#contact" class="nav-link text-gray-300 font-medium tracking-wide">CONTACT</a>
+                    <a href="https://wa.me/94753461574" target="_blank" class="neon-btn px-6 py-2 rounded-full font-orbitron text-sm font-bold text-neonCyan">
+                        <i class="fab fa-whatsapp mr-2"></i>ORDER NOW
+                    </a>
+                </div>
+                
+                <!-- Mobile Toggle -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-neonCyan text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-64 h-full glass z-50 md:hidden">
+            <div class="p-6">
+                <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div class="mt-12 flex flex-col space-y-6">
+                    <a href="#home" onclick="toggleMobileMenu()" class="text-xl font-orbitron text-gray-300 hover:text-neonCyan transition-colors">HOME</a>
+                    <a href="#packages" onclick="toggleMobileMenu()" class="text-xl font-orbitron text-gray-300 hover:text-neonCyan transition-colors">PACKAGES</a>
+                    <a href="#contact" onclick="toggleMobileMenu()" class="text-xl font-orbitron text-gray-300 hover:text-neonCyan transition-colors">CONTACT</a>
+                    <a href="https://wa.me/94753461574" target="_blank" class="neon-btn px-6 py-3 rounded-lg font-orbitron text-center text-neonCyan mt-4">
+                        <i class="fab fa-whatsapp mr-2"></i>ORDER NOW
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-voidBlack/50 to-voidBlack"></div>
+        
+        <!-- Floating Geometric Elements -->
+        <div class="absolute top-1/4 left-10 w-20 h-20 border border-neonCyan/20 rotate-45 float-anim" style="animation-delay: 0s;"></div>
+        <div class="absolute bottom-1/3 right-20 w-32 h-32 border border-neonPurple/20 rotate-12 float-anim" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 right-1/4 w-16 h-16 border border-neonCyan/10 rotate-45 float-anim" style="animation-delay: 4s;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="gsap-hero-text">
+                <h1 class="font-orbitron text-6xl md:text-8xl font-black mb-4 tracking-tight">
+                    <span class="block text-white mb-2">LEVI</span>
+                    <span class="gradient-text neon-text-cyan">TOPUP STORE</span>
+                </h1>
+                
+                <div class="h-1 w-32 mx-auto bg-gradient-to-r from-neonCyan to-neonPurple rounded-full mb-6"></div>
+                
+                <p class="font-rajdhani text-xl md:text-2xl text-gray-300 mb-2 tracking-widest uppercase">
+                    Your Happiness Is Our Priority
+                </p>
+                <p class="font-rajdhani text-lg text-gray-400 mb-10">
+                    Premium Bloodstrike Currency — Instant Delivery
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="https://wa.me/94753461574" target="_blank" 
+                       class="neon-btn pulse-btn px-8 py-4 rounded-full font-orbitron font-bold text-lg text-white bg-gradient-to-r from-neonCyan/20 to-neonPurple/20 border border-neonCyan/50 hover:border-neonCyan">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        ORDER NOW
+                    </a>
+                    <a href="#contact" 
+                       class="neon-btn px-8 py-4 rounded-full font-orbitron font-bold text-lg text-white border border-neonPurple/50 hover:border-neonPurple">
+                        <i class="fas fa-envelope mr-2"></i>
+                        CONTACT US
+                    </a>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="mt-16 flex flex-wrap justify-center gap-8 text-gray-400 font-rajdhani">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-bolt text-neonCyan"></i>
+                        <span>Instant Delivery</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-neonPurple"></i>
+                        <span>Secure Payment</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-headset text-neonCyan"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-neonCyan text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-10 border-y border-white/5 bg-black/30">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="gsap-stat">
+                    <div class="font-orbitron text-3xl md:text-4xl font-bold text-neonCyan counter" data-target="12847">0</div>
+                    <div class="font-rajdhani text-gray-400 mt-1">Orders Completed</div>
+                </div>
+                <div class="gsap-stat">
+                    <div class="font-orbitron text-3xl md:text-4xl font-bold text-neonPurple counter" data-target="99">0</div>
+                    <div class="font-rajdhani text-gray-400 mt-1">% Satisfaction</div>
+                </div>
+                <div class="gsap-stat">
+                    <div class="font-orbitron text-3xl md:text-4xl font-bold text-neonCyan counter" data-target="24">0</div>
+                    <div class="font-rajdhani text-gray-400 mt-1">Hour Support</div>
+                </div>
+                <div class="gsap-stat">
+                    <div class="font-orbitron text-3xl md:text-4xl font-bold text-neonPurple counter" data-target="5">0</div>
+                    <div class="font-rajdhani text-gray-400 mt-1">Min Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 relative grid-pattern">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 gsap-section-header">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-black mb-4">
+                    <span class="text-neonCyan">💎</span>
+                    <span class="gradient-text"> TOP-UP PACKAGES </span>
+                    <span class="text-neonPurple">💎</span>
+                </h2>
+                <div class="h-1 w-48 mx-auto bg-gradient-to-r from-neonCyan via-neonPurple to-neonCyan rounded-full"></div>
+                <p class="font-rajdhani text-gray-400 mt-4 text-lg">Select your package and dominate the battlefield</p>
+            </div>
+
+            <!-- Gold Packages -->
+            <div class="mb-12">
+                <h3 class="font-orbitron text-2xl text-neonCyan mb-6 flex items-center">
+                    <i class="fas fa-coins mr-3"></i>
+                    GOLD PACKAGES
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Gold 51 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-neonCyan/10 text-neonCyan px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">ENTRY</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 51</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">140 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 51 package (140 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 105 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-neonCyan/10 text-neonCyan px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">ENTRY</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 105</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">280 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 105 package (280 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 210 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-neonCyan/10 text-neonCyan px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">ENTRY</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 210</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">560 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 210 package (560 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 320 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-neonPurple/10 text-neonPurple px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">MID</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 320</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">800 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 320 package (800 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 540 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-neonPurple/10 text-neonPurple px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">MID</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 540</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">1,300 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 540 package (1300 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 1100 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-neonCyan to-neonPurple text-black px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">PRO</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 1100</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">2,380 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 1100 package (2380 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 2260 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-neonPurple to-pink-600 text-white px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">ELITE</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 flex items-center justify-center border border-neonCyan/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-coins text-2xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 2260</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonCyan mb-4">4,950 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 2260 package (4950 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-neonCyan/30 text-neonCyan font-orbitron text-sm hover:bg-neonCyan/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Gold 5800 -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card border-neonPurple/50">
+                        <div class="absolute top-0 right-0 bg-neonPurple text-white px-3 py-1 rounded-bl-xl rounded-tr-xl font-orbitron text-xs font-bold">WHALE</div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-neonCyan rounded-full animate-ping"></div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/30 to-neonPurple/30 flex items-center justify-center border border-neonCyan group-hover:scale-110 transition-transform">
+                                <i class="fas fa-crown text-2xl text-neonPurple"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">GOLD 5800</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-neonPurple mb-4">12,400 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order GOLD 5800 package (12400 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg bg-gradient-to-r from-neonCyan/20 to-neonPurple/20 border border-neonPurple text-white font-orbitron text-sm hover:from-neonCyan/30 hover:to-neonPurple/30 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Packages -->
+            <div class="mb-12">
+                <h3 class="font-orbitron text-2xl text-neonPurple mb-6 flex items-center">
+                    <i class="fas fa-star mr-3"></i>
+                    SPECIAL PACKAGES
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Striker Pass Elite -->
+                    <div class="featured-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-neonCyan text-black text-xs font-bold px-2 py-1 rounded font-orbitron">POPULAR</span>
+                        </div>
+                        <div class="text-center relative z-10">
+                            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonCyan/30 to-neonPurple/30 flex items-center justify-center border-2 border-neonCyan group-hover:scale-110 transition-transform">
+                                <i class="fas fa-ticket-alt text-3xl text-neonCyan"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-1">STRIKER PASS</h4>
+                            <p class="text-neonCyan font-rajdhani text-sm mb-3">ELITE EDITION</p>
+                            <div class="font-rajdhani text-4xl font-bold text-white mb-4">1,100 <span class="text-sm text-gray-400">LKR</span></div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order STRIKER PASS ELITE (1100 LKR)" target="_blank" 
+                               class="block w-full py-3 rounded-lg bg-gradient-to-r from-neonCyan to-neonCyan/80 text-black font-orbitron font-bold hover:shadow-neon transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Striker Pass Premium -->
+                    <div class="featured-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-neonPurple text-white text-xs font-bold px-2 py-1 rounded font-orbitron">BEST VALUE</span>
+                        </div>
+                        <div class="text-center relative z-10">
+                            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neonPurple/30 to-pink-600/30 flex items-center justify-center border-2 border-neonPurple group-hover:scale-110 transition-transform">
+                                <i class="fas fa-crown text-3xl text-neonPurple"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-1">STRIKER PASS</h4>
+                            <p class="text-neonPurple font-rajdhani text-sm mb-3">PREMIUM EDITION</p>
+                            <div class="font-rajdhani text-4xl font-bold text-white mb-4">2,450 <span class="text-sm text-gray-400">LKR</span></div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order STRIKER PASS PREMIUM (2450 LKR)" target="_blank" 
+                               class="block w-full py-3 rounded-lg bg-gradient-to-r from-neonPurple to-neonPurple/80 text-white font-orbitron font-bold hover:shadow-neon transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Level Up Pass -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-green-500/20 to-neonCyan/20 flex items-center justify-center border border-green-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-level-up-alt text-2xl text-green-400"></i>
+                            </div>
+                            <h4 class="font-orbitron text-xl font-bold text-white mb-2">LEVEL UP PASS</h4>
+                            <div class="font-rajdhani text-3xl font-bold text-green-400 mb-4">580 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order LEVEL UP PASS (580 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-green-500/30 text-green-400 font-orbitron text-sm hover:bg-green-500/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loot Boxes -->
+            <div>
+                <h3 class="font-orbitron text-2xl text-pink-500 mb-6 flex items-center">
+                    <i class="fas fa-box-open mr-3"></i>
+                    LUCKY BOXES
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                    <!-- Ultra Chest -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500/20 to-purple-600/20 flex items-center justify-center border border-pink-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-gift text-2xl text-pink-400"></i>
+                            </div>
+                            <h4 class="font-orbitron text-lg font-bold text-white mb-1">ULTRA CHEST</h4>
+                            <p class="text-pink-400 font-rajdhani text-sm mb-3">LUCKY BOX</p>
+                            <div class="font-rajdhani text-3xl font-bold text-pink-400 mb-4">140 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order ULTRA CHEST LUCKY BOX (140 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-pink-500/30 text-pink-400 font-orbitron text-sm hover:bg-pink-500/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Lucky Bag -->
+                    <div class="glass-card rounded-2xl p-6 relative group gsap-card">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-yellow-500/20 to-orange-600/20 flex items-center justify-center border border-yellow-500/30 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-shopping-bag text-2xl text-yellow-400"></i>
+                            </div>
+                            <h4 class="font-orbitron text-lg font-bold text-white mb-1">WEEKLY LUCKY BAG</h4>
+                            <p class="text-yellow-400 font-rajdhani text-sm mb-3">SPECIAL OFFER</p>
+                            <div class="font-rajdhani text-3xl font-bold text-yellow-400 mb-4">280 LKR</div>
+                            <a href="https://wa.me/94753461574?text=Hi! I want to order WEEKLY LUCKY BAG (280 LKR)" target="_blank" 
+                               class="block w-full py-2 rounded-lg border border-yellow-500/30 text-yellow-400 font-orbitron text-sm hover:bg-yellow-500/10 transition-all">
+                                ORDER NOW
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-neonPurple/5 to-transparent"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 gsap-section-header">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-black mb-4">
+                    <span class="text-neonCyan">📞</span>
+                    <span class="gradient-text"> ESTABLISH CONTACT </span>
+                    <span class="text-neonPurple">📞</span>
+                </h2>
+                <div class="h-1 w-48 mx-auto bg-gradient-to-r from-neonCyan via-neonPurple to-neonCyan rounded-full"></div>
+                <p class="font-rajdhani text-gray-400 mt-4 text-lg">Connect with us through your preferred channel</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Facebook -->
+                <div class="glass-card rounded-2xl p-8 text-center group hover:border-blue-500/50 transition-all gsap-card">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-600/20 to-blue-400/20 flex items-center justify-center border border-blue-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-facebook-f text-4xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-orbitron text-xl font-bold text-white mb-2">FACEBOOK</h3>
+                    <p class="font-rajdhani text-gray-400 mb-6">Follow us for updates and offers</p>
+                    <a href="https://www.facebook.com/profile.php?id=61559816584012&mibextid=ZbWKwL" target="_blank" 
+                       class="inline-block px-8 py-3 rounded-full border border-blue-500/50 text-blue-400 font-orbitron font-bold hover:bg-blue-500/10 hover:border-blue-400 transition-all">
+                        VISIT PAGE
+                    </a>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="glass-card rounded-2xl p-8 text-center group hover:border-green-500/50 transition-all gsap-card relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-neonCyan to-neonPurple text-black text-xs font-bold px-4 py-1 rounded-full font-orbitron">
+                        RECOMMENDED
+                    </div>
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-green-500/20 to-green-400/20 flex items-center justify-center border border-green-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-whatsapp text-4xl text-green-500"></i>
+                    </div>
+                    <h3 class="font-orbitron text-xl font-bold text-white mb-2">WHATSAPP</h3>
+                    <p class="font-rajdhani text-gray-400 mb-2">Direct orders & support</p>
+                    <p class="font-rajdhani text-neonCyan mb-6">+94 75 346 1574</p>
+                    <a href="https://wa.me/94753461574" target="_blank" 
+                       class="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-green-600 to-green-500 text-white font-orbitron font-bold hover:shadow-lg hover:shadow-green-500/30 transition-all">
+                        CHAT NOW
+                    </a>
+                </div>
+
+                <!-- Email -->
+                <div class="glass-card rounded-2xl p-8 text-center group hover:border-red-500/50 transition-all gsap-card">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-red-600/20 to-red-400/20 flex items-center justify-center border border-red-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-envelope text-4xl text-red-500"></i>
+                    </div>
+                    <h3 class="font-orbitron text-xl font-bold text-white mb-2">EMAIL</h3>
+                    <p class="font-rajdhani text-gray-400 mb-2">For inquiries & support</p>
+                    <p class="font-rajdhani text-sm text-gray-300 mb-6 break-all">levitopupstorebs@gmail.com</p>
+                    <button onclick="copyToClipboard('levitopupstorebs@gmail.com')" 
+                            class="inline-block px-8 py-3 rounded-full border border-red-500/50 text-red-400 font-orbitron font-bold hover:bg-red-500/10 hover:border-red-400 transition-all cursor-pointer">
+                        COPY EMAIL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Contact Bar -->
+            <div class="mt-16 glass rounded-2xl p-6 max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-neonCyan/10 flex items-center justify-center">
+                            <i class="fas fa-bolt text-neonCyan text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-orbitron font-bold text-white">Instant Response</h4>
+                            <p class="font-rajdhani text-gray-400 text-sm">Average reply time: 2 minutes</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/94753461574" target="_blank" 
+                       class="neon-btn px-8 py-3 rounded-full font-orbitron font-bold text-neonCyan whitespace-nowrap">
+                        <i class="fab fa-whatsapp mr-2"></i>START CHAT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-12 border-t border-white/5 bg-black/50">
+        <div class="container mx-auto px-6">
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-neonCyan to-transparent mb-8"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-orbitron text-2xl font-black mb-2">
+                        <span class="gradient-text">LEVI</span>
+                        <span class="text-white">STORE</span>
+                    </div>
+                    <p class="font-rajdhani text-gray-500 text-sm">Premium Bloodstrike Top-Up Service</p>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/profile.php?id=61559816584012&mibextid=ZbWKwL" target="_blank" 
+                       class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-blue-500 hover:border-blue-500/50 transition-all">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/94753461574" target="_blank" 
+                       class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-green-500 hover:border-green-500/50 transition-all">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <button onclick="copyToClipboard('levitopupstorebs@gmail.com')" 
+                            class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500/50 transition-all">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="font-rajdhani text-gray-600 text-sm">
+                    © 2026 Levi Topup Store | Your Happiness Is Our Priority
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        // Copy to Clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard: ' + text);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+            } else {
+                navbar.classList.remove('glass');
+            }
+        });
+
+        // Particle System
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = Math.random() > 0.5 ? '#00FFFF' : '#8A2BE2';
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(window.innerWidth / 10, 100);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // Connect particles
+            particles.forEach((a, index) => {
+                particles.slice(index + 1).forEach(b => {
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = '#00FFFF';
+                        ctx.globalAlpha = 0.1 * (1 - distance / 100);
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        
+        initParticles();
+        animateParticles();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero Text Animation
+        gsap.from('.gsap-hero-text > *', {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+        
+        // Stats Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: 'top 80%',
+                    once: true
+                },
+                onUpdate: function() {
+                    counter.innerHTML = Math.ceil(this.targets()[0].innerHTML).toLocaleString();
+                }
+            });
+        });
+        
+        // Section Headers
+        gsap.utils.toArray('.gsap-section-header').forEach(header => {
+            gsap.from(header, {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: header,
+                    start: 'top 85%',
+                    once: true
+                }
+            });
+        });
+        
+        // Cards Stagger
+        gsap.utils.toArray('.gsap-card').forEach((card, i) => {
+            gsap.from(card, {
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                delay: i * 0.1,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    once: true
+                }
+            });
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Sound Effects (Optional - Uncomment to enable)
+        /*
+        const synth = new Tone.Synth().toDestination();
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                synth.triggerAttackRelease("C5", "32n", undefined, 0.1);
+            });
+            el.addEventListener('click', () => {
+                synth.triggerAttackRelease("E5", "16n");
+            });
+        });
+        */
+    </script>
+</body>
+</html>
